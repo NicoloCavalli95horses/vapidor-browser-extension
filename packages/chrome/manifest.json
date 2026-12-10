@@ -6,7 +6,7 @@
       "128": "icons/128-gray.png"
     },
     "default_popup": "app/popups/not-found.html",
-    "default_title": "Vue DevTools"
+    "default_title": "VAPIDOR (Vue App IDOR)"
   },
   "background": {
     "service_worker": "dist/background.js",
@@ -22,6 +22,12 @@
       "world": "MAIN"
     },
     {
+      "js": ["dist/instrumentation.js"],
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
       "all_frames": true,
       "js": ["dist/detector.js"],
       "match_origin_as_fallback": true,
@@ -32,7 +38,7 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   },
-  "description": "DevTools browser extension for Vue.js",
+  "description": "A Vue framework instrumentation to test for access control vulnerabilities (IDOR/BOLA/MFLAC)",
   "devtools_page": "app/background/devtools-background.html",
   "host_permissions": ["<all_urls>"],
   "icons": {
@@ -41,7 +47,7 @@
     "128": "icons/128.png"
   },
   "manifest_version": 3,
-  "name": "Vue.js devtools",
+  "name": "VAPIDOR (Vue App IDOR)",
   "permissions": ["scripting"],
   "version": "9.0.0.0",
   "version_name": "9.0.0 beta 0",

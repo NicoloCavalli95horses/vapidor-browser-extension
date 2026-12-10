@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>VAPIDOR demo</title>
+    <!-- serve.mjs serves the development build, or the production build with ?prod -->
+    <script src="/vue.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <pre id="out"></pre>
+
+    <script>
+      const { createApp, ref, computed, reactive } = Vue
+
+      // <script setup>-like component: props + setup state (ref, reactive, computed)
+      const DocumentCard = {
+        name: 'DocumentCard',
+        props: { docId: String, ownerId: Number, isPremium: Boolean },
+        setup(props) {
+          const opened = ref(0)
+          const meta = reactive({ downloadUrl: `/api/docs/${props.docId}/download` })
+          const label = computed(() => (props.isPremium ? 'premium' : 'free'))
+          return { opened, meta, label }
+        },
+        template: `<li class="card" :data-doc="docId" @click="opened++">
+          {{ docId }} ({{ label }}) owner={{ ownerId }} opened={{ opened }}
+        </li>`,
+      }
+
+      // Options API component: data()
+      const UserBadge = {
+        name: 'UserBadge',
+        data: () => ({ user: { id: 42, role: 'free-tier', email: 'demo@example.com' } }),
+        template: `<header class="badge">user {{ user.id }} ({{ user.role }})</header>`,
+      }
+
+      const App = {
+        name: 'DemoApp',
+        components: { DocumentCard, UserBadge },
+        setup() {
+          const docs = ref([
+            { docId: 'a1f9', ownerId: 42, isPremium: false },
+            { docId: 'c7e2', ownerId: 7, isPremium: true },
+          ])
+          const addDoc = () =>
+            docs.value.push({ docId: 'z' + docs.value.length, ownerId: 9, isPremium: true })
+          return { docs, addDoc }
+        },
+        template: `<user-badge />
+          <ul><document-card v-for="d in docs" :key="d.docId" v-bind="d" data-extra="attr-not-a-prop" /></ul>
+          <button id="add" @click="addDoc">add document</button>`,
+      }
+
+      createApp(App).mount('#app')
+    </script>
+  </body>
+</html>

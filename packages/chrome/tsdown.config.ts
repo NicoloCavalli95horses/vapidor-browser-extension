@@ -55,4 +55,6 @@ export default defineConfig([
   createIifeConfig('backend', 'src/content/backend.ts'),
   createIifeConfig('content-bridge', 'src/content/bridge.ts'),
   createIifeConfig('detector', 'src/content/detector.ts'),
+  // VAPIDOR (Vue App IDOR) state extraction, see packages/vue-devtools-instrumentation
+  createIifeConfig('instrumentation', '../vue-devtools-instrumentation/index.js'),
 ])
